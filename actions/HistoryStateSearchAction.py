@@ -61,7 +61,7 @@ class HistoryStateSearchAction(BaseAction):
         Updated transition table:
         '''
         
-        answer = call_gpt4(prompt)
+        answer = call_claude(prompt)
         
         if "NONE" in answer:
             return transition_table

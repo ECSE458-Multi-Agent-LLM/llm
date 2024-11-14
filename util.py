@@ -1,9 +1,11 @@
 import os
 import openai
 import re
+import anthropic
 from bs4 import BeautifulSoup, Tag
 
 openai.api_key = os.environ.get("OPENAI_API_KEY")
+client = anthropic.Anthropic()
 
 def call_gpt4(prompt, model="gpt-4o", max_tokens=1200, temperature=0.7):
     response = openai.chat.completions.create(
@@ -14,6 +16,20 @@ def call_gpt4(prompt, model="gpt-4o", max_tokens=1200, temperature=0.7):
     )
 
     return response.choices[0].message.content
+
+
+def call_claude(prompt, model="claude-3-5-sonnet-20241022", max_tokens=1200, temperature=0.7):
+    response = client.messages.create(
+    model="claude-3-5-sonnet-20241022",
+    max_tokens=1000,
+    temperature=0,
+    messages=[{"role": "user", "content": classification_prompt}],
+    )
+
+    print(response.usage) # Get the usage statistics for the API call for how many input and output tokens were used.
+
+
+    return response.content[0].text
 
 def extract_html_tables(llm_response : str) -> list[Tag]:
     # extract the content within the ```html code blocks using regex

@@ -1,5 +1,5 @@
 from sherpa_ai.actions.base import BaseAction
-from util import call_gpt4, extract_hierarchical_state_table, extract_parallel_states_table, extract_transitions_guards_actions_table, gsm_tables_to_dict
+from util import call_gpt4, call_claude, extract_hierarchical_state_table, extract_parallel_states_table, extract_transitions_guards_actions_table, gsm_tables_to_dict
 
 class FinalSanityCheckAction(BaseAction):
     name: str = "sanity_check_action"
@@ -34,7 +34,7 @@ class FinalSanityCheckAction(BaseAction):
         
         # call GPT 4 while we should retry and we haven't reached max retries
         while retries < max_retries and retry:
-            response = call_gpt4(prompt)
+            response = call_claude(prompt)
             
             # extract table based on table name
             if table_name == "Hierarchical States":
