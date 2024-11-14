@@ -1,5 +1,5 @@
 from sherpa_ai.actions.base import BaseAction
-from util import call_gpt4, extract_transitions_guards_table
+from util import call_gpt4, call_claude, extract_transitions_guards_table
 from n_shot_examples import get_n_shot_examples
 
 class HistoryStateSearchAction(BaseAction):
