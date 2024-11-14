@@ -17,7 +17,7 @@ class ActionSearchAction(BaseAction):
                      You are an AI assistant specialized in creating UML state machines. You will be provided an HTML table containing information related to the transitions of a UML state machine along with a problem description.
                      Your task is to update the transition table to include an Action for each transition. Entry Actions and Exit Actions identified from the problem description. Provide updates to the provided HTML transition table by including a new column for Action. 
                      
-                     The HTML table format MUST be as follows. You are NOT allowed to add extra columns or entries into the updated transitions table.
+                     The HTML table format MUST be as follows. Wrap the table using the following ```html ``` wrapper. You are NOT allowed to add extra columns or entries into the updated transitions table.
                      
                      ```html <table border="1"> 
                      <tr> <th>From State</th> <th>To State</th> <th>Event</th> <th>Guard</th> <th>Action</th> </tr> 
@@ -29,10 +29,7 @@ class ActionSearchAction(BaseAction):
                      The definition of an action in a UML state machine is described below:
                      When an event instance is dispatched, the state machine responds by performing actions, such as changing a variable, performing I/O, invoking a function, generating another event instance, or changing to another state. Any parameter values associated with the current event are available to all actions directly caused by that event.
                      
-                    {get_n_shot_examples(["Printer", "Spa Manager"], ["system_description", "transitions_events_guards_table", "transitions_events_guards_actions_table"])}
-
-                    Example: 
-
+                
                     system_description: 
                     {self.description}
 
@@ -45,5 +42,4 @@ class ActionSearchAction(BaseAction):
         response = call_claude(prompt=prompt)
 
         transitions_guards_actions_table = extract_transitions_guards_actions_table(response)
-
         return transitions_guards_actions_table

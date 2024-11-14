@@ -41,9 +41,8 @@ class HistoryStateSearchAction(BaseAction):
             4.	Output Format:
                 If no history states are required, output: NONE.
                 If history states are required, update the transitions table to include the history state by appending another row that includes the history state:
-            
-        {get_n_shot_examples(["Printer", "Spa Manager"], ["system_description", "hierarchical_state_table", "transitions_events_guards_actions_table", "transitions_events_guards_actions_history_table"])}
-        
+
+        Wrap the output tables using the following ```html ``` wrapper    
         Example:
 
         The system description:

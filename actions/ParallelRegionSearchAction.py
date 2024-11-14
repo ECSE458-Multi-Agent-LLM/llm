@@ -31,13 +31,10 @@ class ParallelStateSearchAction(BaseAction):
             
 
             If there are parallel states, identify the events that take place concurrently. To do this, update the provided HTML table describing states and events. place the states that the events are being performed on under a parallel state with a state name that encompasses the behavior of such a state and identify the events that causes the state machine to enter and leave the parallel state to.  
-            To do this, update the states and events accordingly using the HTML table columns below. You MUST use the exact columns provided below and build off of the states and events table provided. If there are no parallel states, then return the original states and events table that you are provided in this prompt.
+            To do this, update the states and events accordingly using the HTML table columns below. You MUST use the exact columns provided below and build off of the states and events table provided. If there are no parallel states, then return the original states and events table that you are provided in this prompt; wrap the table using the following ```html ``` wrapper .
             ```html <table border="1"> <tr> <th>Current State</th> <th>Event</th> <th>Next State(s)</th> </tr> </table> ```                          
         
-            {get_n_shot_examples(["Printer", "Spa Manager"], ["system_description", "transitions_events_table", "parallel_states_table"])}
-
-            Example 2:
-
+ 
             The system description:
             {self.description}
 
@@ -93,6 +90,7 @@ class ParallelStateSearchAction(BaseAction):
         # if no parallel state table is returned, log a message warning that no parallel states were found
         if parallel_state_table is None:
             print(f"No parallel states found")
+        
         
         # state_event_table will never be None, parallel_state_table may be None if there are no parallel states
         return state_event_table, parallel_state_table

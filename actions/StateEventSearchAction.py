@@ -18,10 +18,9 @@ class StateEventSearchAction(BaseAction):
             Output the name of the system in the following format:  
             System: "System Name" 
             
-            Then produce the HTML table that summarizes the states and events MUST use these table headers:
+            Then produce the HTML table that summarizes the states and events MUST use these table headers; wrap the table using the following ```html ``` wrapper  :
             ```html <table border="1"> <tr> <th>Current State</th> <th>Event</th> <th>Next State(s)</th> </tr> </table> ```
 
-            {get_n_shot_examples(["Printer", "Spa Manager"], ["system_description", "transitions_events_table"])}
             
             Example:
             

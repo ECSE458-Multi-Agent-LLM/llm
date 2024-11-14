@@ -20,7 +20,7 @@ def call_gpt4(prompt, model="gpt-4o", max_tokens=1200, temperature=0.7):
     return response.choices[0].message.content
 
 
-def call_claude(prompt, model="claude-3-5-sonnet-20241022", max_tokens=120, temperature=0.7):
+def call_claude(prompt, model="claude-3-5-sonnet-20241022", max_tokens=1200, temperature=0.7):
     response = client.messages.create(
     model=model,
     max_tokens=max_tokens,
@@ -236,10 +236,6 @@ if __name__ == "__main__":
             
             Then produce the HTML table that summarizes the states and events MUST use these table headers:
             ```html <table border="1"> <tr> <th>Current State</th> <th>Event</th> <th>Next State(s)</th> </tr> </table> ```
-
-            {get_n_shot_examples(["Printer", "Spa Manager"], ["system_description", "transitions_events_table"])}
-            
-            Example:
             
             System: 
 

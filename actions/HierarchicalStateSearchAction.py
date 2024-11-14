@@ -32,11 +32,7 @@ class HierarchicalStateSearchAction(BaseAction):
             4.	Produce the Optimized State Machine:
                 Update the transition table to reflect the introduction of parent states and the removal of redundancies.
                 Ensure consistency and correctness in the transitions and states.
-                In the end you need to output 2 html tables with the following format:
-        
-        {get_n_shot_examples(["Printer", "Spa Manager"], ["system_description", "transitions_events_guards_table", "hierarchical_state_table", "transitions_events_guards_table"])}
-
-        Example:
+                In the end you need to output 2 html tables with the following format, also wrap the table using the following ```html ``` wrapper:
 
         The system description: {self.description}
 
@@ -51,4 +47,5 @@ class HierarchicalStateSearchAction(BaseAction):
         answer = call_claude(prompt)
         hierarchical_state_table = extract_hierarchical_state_table(answer)
         updated_transitions_table = extract_transitions_guards_actions_table(answer)
+      
         return hierarchical_state_table, updated_transitions_table

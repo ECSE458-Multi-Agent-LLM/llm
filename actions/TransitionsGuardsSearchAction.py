@@ -56,12 +56,10 @@ class TransitionsGuardsSearchAction(BaseAction):
         Definition: A transition shows a path between states that indicates that a change of state is occurring. A trigger, a guard condition, and an effect are the three parts of a transition, all of which are optional.
         
         
-        Output your answer in HTML form:
+        Output your answer in HTML form; wrap the table using the following ```html ``` wrapper:
         ```html <table border="1"> <tr> <th>From State</th> <th>To State</th> <th>Event</th> <th>Guard</th> </tr>
         <tr> <td rowspan="3"> State1 </td> <td> State2 </td> <td> Event1 </td> <td> Condition1 </td> </tr>
         <tr> <td rowspan="3"> State3 </td> <td> State4 </td> <td> Event2 </td> <td> NONE </td> </tr> </table> ```
-
-        {get_n_shot_examples(["Printer", "Spa Manager"], ["system_description", "transitions_events_table", "parallel_states_table", "transitions_events_guards_table"])}
 
         Example: 
         
@@ -82,5 +80,4 @@ class TransitionsGuardsSearchAction(BaseAction):
 
         response = call_claude(prompt)
         transition_guard_table = extract_transitions_guards_table(response, True)
-
         return transition_guard_table
