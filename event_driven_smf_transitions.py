@@ -1,7 +1,7 @@
 system_name_search = {
     "trigger": "start_event_driven_system_name_search",
     "source": "SystemNameSearch",
-    "dest": "StateSearch",
+    "dest": "Done",
     "before": "event_driven_system_name_search_action",
 }
 
@@ -69,14 +69,5 @@ display_results = {
 }
 
 transitions = [
-                system_name_search,
-                state_search,
-                initial_state_search,
-                event_search,
-                create_transitions,
-                filter_transitions,
-                create_hierarchical_states,
-                hierarchical_initial_state_search,
-                refactor_transition_names,
-                display_results
+                system_name_search
               ]

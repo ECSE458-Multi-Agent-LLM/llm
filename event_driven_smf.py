@@ -71,30 +71,12 @@ event_driven_display_results_action = EventDrivenDisplayResultsAction(belief=bel
                                                                       description=description)
 
 event_driven_action_map = {
-    event_driven_system_name_search_action.name: event_driven_system_name_search_action,
-    event_driven_state_search_action.name: event_driven_state_search_action,
-    event_driven_initial_state_search_action.name: event_driven_initial_state_search_action,
-    event_driven_event_search_action.name: event_driven_event_search_action,
-    event_driven_create_transitions_action.name: event_driven_create_transitions_action,
-    event_driven_filter_transitions_action.name: event_driven_filter_transitions_action,
-    event_driven_create_hierarchical_states_action.name: event_driven_create_hierarchical_states_action,
-    event_driven_hierarchical_initial_state_search_action.name: event_driven_hierarchical_initial_state_search_action,
-    event_driven_refactor_transition_names_action.name: event_driven_refactor_transition_names_action,
-    event_driven_display_results_action.name: event_driven_display_results_action
+    event_driven_system_name_search_action.name: event_driven_system_name_search_action
 }
 
 states = [
-            "SystemNameSearch",
-            "StateSearch",
-            "InitialStateSearch",
-            "EventSearch",
-            "CreateTransitions",
-            "FilterTransitions",
-            "CreateHierarchicalStates",
-            "HierarchicalInitialStateSearch",
-            "RefactorTransitionNames",
-            "DisplayResults",
-            "Done"
+            "SystemNameSearch", "Done"
+            
          ]
 
 # create event driven state macine

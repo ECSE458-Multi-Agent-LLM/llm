@@ -1,6 +1,10 @@
 import re
 from sherpa_ai.actions.base import BaseAction
 from util import call_gpt4
+import re
+import json
+from prompts import name_prompt
+from datetime import datetime
 
 class EventDrivenSystemNameSearchAction(BaseAction):
     name: str = "event_driven_system_name_search_action"
@@ -10,21 +14,26 @@ class EventDrivenSystemNameSearchAction(BaseAction):
 
     def execute(self):
         print(f"Running {self.name}...")
-        prompt = f""""
-        You are an AI assistant specialized in designing UML state machines from a textual description of a system. Given the description of the system, your task is to identify the name of the system for which you are creating the UML state machine.
-
-        You MUST output the name of the system in the following format:  
-        System: "System Name"
-
-        The textual description of the system is the following:
-        {self.description}
-        """
-
+        prompt = name_prompt(description=self.description)
         response = call_gpt4(prompt=prompt,
                              temperature=0.7)
-        
-        system_name = re.search(r"System:\s*\"(.*?)\"", response).group(1)
 
-        print(system_name)
+        timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        # Save responses in file
+        with open('output/EventDrivenSystemNameResponse.txt', "a+") as file: 
+            file.write(f"Run @ {timestamp}:\n - {response}\n")
+
+            
+    
+        system_name = re.search(r"System:\s*\"(.*?)\"", response)
+        if system_name:
+            result_json = json.dumps({"system_name": system_name.group(1)}, indent=4)
+            with open('output/EventDrivenSystemName.json', "w") as file: 
+                file.write(result_json)
+        else:
+            raise BaseException("400 Bad Request: System name not found")
+        
+        
+
 
         return system_name
