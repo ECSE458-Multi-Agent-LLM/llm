@@ -76,7 +76,7 @@ def call_llm(prompt, max_tokens=1200, temperature=0.7):
 
 if __name__ == "__main__":
     prompt = "Hi, I need help answering a question about states machines. What are events?"
-    model="google:gemini-1.5-pro-001"
+    model="openai:gpt-4o"
     llm_response = call_llm(prompt)
     print(llm_response)
 
