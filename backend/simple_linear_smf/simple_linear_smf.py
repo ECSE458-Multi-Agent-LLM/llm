@@ -99,7 +99,17 @@ def run_sherpa_task():
     """
     the run_event_driven_smf initiates the Sherpa Event Driven State Machine Framework
     """
-    with open(f'{os.path.dirname(__file__)}\\..\\resources\\simple_linear_log\\output_simple_linear{time.strftime("%m_%d_%H_%M_%S")}.txt', 'w') as f:
+
+    #********** Prepare logging *************
+    # Define the base directory for logs
+    log_dir = os.path.join(os.path.dirname(__file__), "..", "resources", "simple_linear_log")
+    os.makedirs(log_dir, exist_ok=True)  # Ensure the directory exists
+
+    # Construct the log file path
+    log_file_name = f'output_simple_linear_{time.strftime("%Y_%m_%d_%H_%M_%S")}.txt'
+    log_file_path = os.path.join(log_dir, log_file_name)
+
+    with open(log_file_path, 'w') as f:
         sys.stdout = f
         
         qa_agent.run()
@@ -114,7 +124,7 @@ def run_sherpa_task():
         print(gsm.sm.get_graph().draw(None))
         sequence = Graph('Sequence-diagram',gsm.sm.get_graph().draw(None))
         render = md.Mermaid(sequence)
-        render.to_png(f'{os.path.dirname(__file__)}\\ExhibitA.png')
+        render.to_png(os.path.join(os.path.dirname(__file__),'ExhibitA.png'))
 
         tracker.print_metrics()
 
