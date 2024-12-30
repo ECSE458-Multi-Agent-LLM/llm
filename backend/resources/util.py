@@ -12,7 +12,7 @@ from sherpa_ai.memory.state_machine import SherpaStateMachine
 from getpass import getpass
 import aisuite as ai
 from ecologits import EcoLogits
-from resources.environmental_impact.impact_tracker import tracker
+from environmental_impact.impact_tracker import tracker
 
 
 

@@ -1,10 +1,16 @@
-import sys
 import os
+import sys
 
-script_dir = os.path.dirname(__file__)
-resources_dir = os.path.join(script_dir, '..')
-print(resources_dir)
-sys.path.append(resources_dir)
+script_dir = os.path.dirname(os.path.abspath(__file__))
+backend_dir = os.path.dirname(script_dir)
+project_root = os.path.dirname(backend_dir)
+
+sys.path.extend([
+    project_root,
+    backend_dir,
+    os.path.join(backend_dir, 'resources')
+])
+
 
 from sherpa_ai.memory.belief import Belief
 from sherpa_ai.memory.state_machine import SherpaStateMachine
@@ -31,7 +37,7 @@ from event_driven_smf_transitions import transitions
 from resources.state_machine_descriptions import thermomix_fall_2021
 from resources.util import create_event_based_gsm_diagram
 import time
-from resources.environmental_impact.impact_tracker import tracker
+from backend.resources.environmental_impact.impact_tracker import tracker
 
 description = thermomix_fall_2021
 
