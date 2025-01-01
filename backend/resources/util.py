@@ -302,10 +302,15 @@ def gsm_tables_to_dict(hierarchical_states_table : Tag, transitions_table : Tag,
                 "source": format_state_name_for_pytransitions_arbitrarily_nested(state_name=cols[0].get_text(), hierarchical_states_table=hierarchical_states_table),
                 "dest": format_state_name_for_pytransitions_arbitrarily_nested(state_name=cols[1].get_text(), hierarchical_states_table=hierarchical_states_table),
             }
-            if (len(cols) == 5 and cols[4].get_text() != "NONE"):
-                transition["before"] = cols[4].get_text()
+
+            # for simplicity, display guard and action in the event (trigger) string, if they exist
             if (len(cols) == 5 and cols[3].get_text() != "NONE"):
-                transition["conditions"] = cols[3].get_text()
+                # add guard to event string, if it exists
+                transition["trigger"] = f"{transition['trigger']} [{cols[3].get_text()}]"
+            if (len(cols) == 5 and cols[4].get_text() != "NONE"):
+                # add action to event string, if it exists
+                transition["trigger"] = f"{transition['trigger']} / {cols[4].get_text()}"
+            
 
             transitions.append(transition)
     
