@@ -1,5 +1,6 @@
 import os
 import chainlit as cl
+from chainlit.input_widget import Select
 import io
 import contextlib
 import asyncio
@@ -8,6 +9,13 @@ import backend.resources.state_machine_descriptions
 from backend.resources.llm_tracker import llm
 from backend.event_driven_smf.event_driven_smf import run_event_driven_smf
 from backend.simple_linear_smf.simple_linear_smf import run_simple_linear_smf
+from backend.single_prompt import run_single_prompt
+
+map_smfID_to_function = {
+    "Single Prompt": run_single_prompt,
+    "Simple Linear SMF": run_simple_linear_smf,
+    "Event Driven SMF": run_event_driven_smf
+}
 
 @cl.set_chat_profiles
 async def chat_profile():
@@ -41,7 +49,9 @@ async def stream_function_output(system_prompt):
 
     async def run_and_capture():
         with contextlib.redirect_stdout(stdout_capture):
-            await asyncio.to_thread(run_simple_linear_smf, system_prompt)  # Use to_thread for the blocking call
+            # Fetch SMF to use
+            SMF_to_use = map_smfID_to_function[settings["SMF"]]
+            await asyncio.to_thread(SMF_to_use, system_prompt)  # Use to_thread for the blocking call
 
     task = asyncio.create_task(run_and_capture())
 
@@ -103,6 +113,16 @@ async def display_image():
 
 @cl.on_chat_start
 async def start():
+    global settings
+    settings = await cl.ChatSettings([
+        Select(
+            id="SMF",
+            label="State Machine Framework",
+            values=list(map_smfID_to_function.keys()),
+            initial_index=1,
+        )
+    ]).send()
+
     llm.update_llm(cl.user_session.get("chat_profile"))
 
     step1 = await cl.AskActionMessage(

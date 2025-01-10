@@ -1,4 +1,4 @@
-from state_machine_descriptions import *
+from resources.state_machine_descriptions import *
 
 n_shot_examples = {
     "printer_winter_2017": {
