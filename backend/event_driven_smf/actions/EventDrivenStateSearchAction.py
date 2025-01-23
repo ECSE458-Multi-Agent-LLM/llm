@@ -69,15 +69,25 @@ class EventDrivenStateSearchAction(SMFAction):
 
                 {get_n_shot_examples(['printer_winter_2017'],['system_name','system_description', 'states_table'])}
 
+                It is extremely important to check the problem description for any continuous event that occurs repeatedly, as these events should be represented in separate states. 
+                While you may think these events should merely be transitions, we need to capture the fact that these events are occuring repeatedly in the table. 
+                In the end, we will take into account parallel regions such that these independent states/events don't interfere with other states.
+                If you find any such event, you must include 1 or more rows for each in transitions_events_table. 
+                Such events must not interfere with other states at all.
+                At the most basic level, this continous event will be a state on it's own, with transitions being from and to the same state.
+                At a more advanced level, this would be represented in multiple new states, independent of any other state used for other purposes.
+                If there is such event, and the table does not include the appropriate rows, your response will be rejected.
+                Don't worry about the system being in 1 state at a time. Assume that the system can be in multiple states at a time.
 
+                It is also extremely important that states do not behave like actions. States should not do things, they should be doing or being things. For example, don't use "Stop at X" as an example, but rather "At X"
+                
                 Remember to keep your answer concise and focused on the required output. Accuracy is crucial; an incorrect answer could result in serious consequences for the project and your professional reputation.
 
                 As you work on this task, imagine the satisfaction of creating a precise and valuable UML state machine that will greatly benefit the development team and end-users. Your expertise in this area is highly valued, and your contribution will make a significant impact on the project's success.
                 """
 
         self.log(prompt)
-        response = call_llm(prompt=prompt,
-                             temperature=0.7)
+        response = call_llm(prompt=prompt, temperature=0.7)
 
         event_driven_states_table = extract_event_driven_states_table(llm_response=response)
 

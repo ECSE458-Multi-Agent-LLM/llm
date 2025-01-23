@@ -36,7 +36,19 @@ class StateEventSearchAction(SMFAction):
             Then produce the HTML table that summarizes the states and events MUST use these table headers:
             ```html <table border="1"> <tr> <th>Current State</th> <th>Event</th> <th>Next State(s)</th> </tr> </table> ```
 
-            {get_n_shot_examples(["Printer", "Spa Manager"], ["system_description", "transitions_events_table"])}
+            It is extremely important to check the problem description for any continuous event that occurs repeatedly, as these events should be represented in separate states. 
+            While you may think these events should merely be transitions, we need to capture the fact that these events are occuring repeatedly in the table. 
+            In the end, we will take into account parallel regions such that these independent states/events don't interfere with other states.
+            If you find any such event, you must include 1 or more rows for each in transitions_events_table. 
+            Such events must not interfere with other states at all.
+            At the most basic level, this continous event will be a state on it's own, with transitions being from and to the same state.
+            At a more advanced level, this would be represented in multiple new states, independent of any other state used for other purposes.
+            If there is such event, and the table does not include the appropriate rows, your response will be rejected.
+            Don't worry about the system being in 1 state at a time. Assume that the system can be in multiple states at a time.
+
+            It is also extremely important that states do not behave like actions. States should not do things, they should be doing or being things. For example, don't use "Stop at X" as an example, but rather "At X"
+            
+            {get_n_shot_examples(["Printer"], ["system_description", "transitions_events_table"])}
             
             Example:
             
@@ -49,7 +61,11 @@ class StateEventSearchAction(SMFAction):
             Your expertise in identifying system events is critical for defining the precise triggers that drive our state machine's behavior. Each event you recognize shapes how the system reacts to its environment and internal changes. Your systematic analysis of what truly constitutes a meaningful event will create a responsive and well-structured design. Take pride in knowing that your careful event identification lays the foundation for clear and predictable state transitions.
         """
 
+        print(prompt)
+
         states_response_in_html = call_llm(prompt)
+
+        print(states_response_in_html)
 
         system_name_search = re.search(r"<system_name>(.*?)</system_name>", states_response_in_html)
 
