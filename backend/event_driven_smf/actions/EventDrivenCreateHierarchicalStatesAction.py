@@ -30,7 +30,7 @@ class EventDrivenCreateHierarchicalStatesAction(SMFAction):
         
         system_name = self.belief.get("event_driven_system_name_search_action")
         states_table = self.belief.get("event_driven_state_search_action")
-        event_driven_transitions_table = self.belief.get("event_driven_parallel_regions_search_action")
+        event_driven_transitions_table = self.belief.get("event_driven_filter_transitions_action")
         n_shot_example_list = self.belief.get("n_shot_examples")
 
         prompt = f"""

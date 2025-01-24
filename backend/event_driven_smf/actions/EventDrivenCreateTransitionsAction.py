@@ -16,7 +16,7 @@ class EventDrivenCreateTransitionsAction(SMFAction):
     description: str = ""
     log_file_path: str = ""
 
-    def create_transitions(self, system_name, state, event, states_table, max_retries=2):
+    def create_transitions(self, system_name, state, event, states_table, parallel_states_table, max_retries=2):
         """
         The create_transitions() function examines a single state, the events that were identified to happen in that state,
         and the list of all states. The LLM is prompted to create a transitions for each event starting from the provided 
@@ -50,21 +50,24 @@ Here is the information about the system you need to analyze:
 {states_table}
 </states_table>
 
+<parallel_states_table>
+{parallel_states_table}
+</parallel_states_table>
+
 Your task is to determine ALL transitions that the event {event} can trigger for the state {state}. Follow these steps:
 
 1. Carefully analyze the system description and the provided tables.
 2. Identify all possible transitions that can be triggered by the event {event} when the system is in the state {state}.
+Note that states in a parallel region can only be triggered to transition to another state under the same parallel region.
+Make sure to respect this constraint by checking if the state is in a parallel region in the parallel states table
 3. For each identified transition:
    a. Determine any guard conditions (if applicable).
    b. Identify any actions that could occur (if applicable).
 4. Present your findings in an HTML table format as specified below.
 
 Wrap your analysis in <analysis> tags to show your reasoning process before providing the final output. In your analysis:
-- List all states and events from the provided tables.
 - Consider each possible transition from the given state.
-- Check each transition against the event_inspected to determine relevance.
 - Note any guard conditions or actions associated with relevant transitions.
-It's OK for this section to be quite long.
 
 Output format:
 If no transitions can be triggered, respond with "NO TRANSITIONS". Otherwise, present the transitions in an HTML table with the following structure:
@@ -125,7 +128,7 @@ You are the keystone of this project's success. Your meticulous analysis and att
         system_name = self.belief.get("event_driven_system_name_search_action")
 
         # get all the states for the system and start with the initial state of the system
-        event_driven_states_table = self.belief.get("event_driven_state_search_action")
+        event_driven_states_table, parallel_states_table = self.belief.get("event_driven_parallel_regions_search_action")
 
         # get states events dictionary created in previous step
         states_events_dict = self.belief.get("event_driven_associate_events_with_states_action")
@@ -137,7 +140,8 @@ You are the keystone of this project's success. Your meticulous analysis and att
                 transitions = self.create_transitions(system_name=system_name,
                                                       state=state,
                                                       event=event,
-                                                      states_table=event_driven_states_table)
+                                                      states_table=event_driven_states_table,
+                                                      parallel_states_table=parallel_states_table)
 
                 if transitions is not None:
                     transitions_tables.append(transitions)
