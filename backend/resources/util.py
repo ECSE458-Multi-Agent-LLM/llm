@@ -48,7 +48,7 @@ def choose_model():
         except ValueError:
             print("Invalid input. Please enter a number (1, 2, 3, or 4).")
 
-def call_llm(prompt, max_tokens=1200, temperature=0.7):
+def call_llm(prompt, max_tokens=1200, temperature=0.01):
     """
     The call_llm function calls the specified LLM with a specified prompt,
     max_tokens, and temperature, and returns the string response of the LLM
@@ -102,7 +102,10 @@ def extract_table_using_headers(llm_response: str, headers : list[str]) -> Tag:
     of headers from an LLM response, and returns a BeautifulSoup tag containing the table
     """
     # find all tables in the response
-    tables = extract_html_tables(llm_response=llm_response)
+    soup = BeautifulSoup(llm_response, 'html.parser')
+        
+    table_elements = soup.find_all('table')
+    tables = table_elements
     
     for table in tables:
         current_table_headers = [th.get_text().strip() for th in table.find_all('th')]
