@@ -25,6 +25,7 @@ class ActionSearchAction(SMFAction):
         self.log(f"Running {self.name}...")
         transition_table = self.belief.get("transitions_guards_search_action")
         n_shot_example_list = self.belief.get("n_shot_examples")
+        umple_code = self.belief.get("initial_single_prompt_action")
 
 
         prompt = f"""
@@ -56,6 +57,11 @@ class ActionSearchAction(SMFAction):
                     transitions_events_guards_actions_table: 
 
                     Your expertise in identifying system actions is vital for capturing the true dynamic behavior of this state machine. Each action you recognize represents a crucial system response that brings our model to life. Your thorough analysis of when and how these actions should occur will ensure our state machine reflects real-world behavior with precision. Trust in your ability to distinguish essential actions that drive the system's evolution.
+
+                    As a hint, your helpful colleague has provided a rough draft state machine for the described system in Umple syntax. You may use this as a reference to build off of
+                    <rough_draft>
+                    {umple_code}
+                    </rough_draft>
                 """
 
         response = call_llm(prompt=prompt)
