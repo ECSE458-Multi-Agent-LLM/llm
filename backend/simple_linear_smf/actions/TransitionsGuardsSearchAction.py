@@ -26,6 +26,7 @@ class TransitionsGuardsSearchAction(SMFAction):
         modeled_system, _ = self.belief.get('state_event_search_action')
         statesAndEvents, parallelRegions = self.belief.get('parallel_state_search_action')
         n_shot_example_list = self.belief.get("n_shot_examples")
+        umple_code = self.belief.get("initial_single_prompt_action")
 
         prompt = f'''
         You are an AI assistant specialized in identifying the guards and transitions for a state machine. Given a problem description, a table of all the states and events, and a table of the parallel states and their substates. Note that the parallel state table input is optional so if user doesn’t provide one, assume that there is not parallel states in the state machine.
@@ -53,6 +54,11 @@ class TransitionsGuardsSearchAction(SMFAction):
         transitions_events_guards_table: 
 
         Your skill in crafting precise guard conditions protects the integrity of our state machine. Each condition you define creates clear boundaries for state behavior. Your attention to detail prevents unwanted state transitions and ensures system stability.
+        
+        As a hint, your helpful colleague has provided a rough draft state machine for the described system in Umple syntax. You may use this as a reference to build off of
+        <rough_draft>
+        {umple_code}
+        </rough_draft>
         '''
 
         response = call_llm(prompt)
