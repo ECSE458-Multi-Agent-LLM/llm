@@ -1,6 +1,188 @@
-from state_machine_descriptions import *
+from resources.state_machine_descriptions import *
 
 n_shot_examples = {
+    "Printer": {
+        "system_description": printer_winter_2017,
+        "umple_code_solution": '''class Printer{
+ sm {
+   Off {on -> On;}
+   On{
+     off -> Off;
+     Idle {
+       login(cardID) [!idAuthorized(cardID)] -> Idle;
+       login(cardID) [idAuthorized(cardID)] / {action="none";} -> Ready;
+     }
+     
+     Ready{
+       logoff -> Idle;
+       start [action=="scan" && !originalLoaded()] -> Ready;
+       start [action=="print" && !documentInQueue()] -> Ready;
+       
+       scan /{action="scan";} -> Ready;
+       
+       print /{action="print";} -> Ready;
+       
+       start [action=="scan" && originalLoaded()] -> ScanAndEmail;
+       
+       start [action=="print" && documentInQueue()] -> Print;
+     }
+     
+     Busy{
+      ScanAndEmail{
+        
+      }
+       
+       Print{
+         outOfPaper -> Suspended;
+       }
+       
+       jam -> Suspended;
+       
+       stop -> Ready;
+       done -> Ready;
+     }
+     
+     Suspended{
+      cancel -> Ready;
+       
+       resume -> Busy.H;
+     }
+   }
+ }
+}'''
+    },
+    "Spa Manager": {
+        "system_description": spa_manager_winter_2018,
+        "umple_code_solution":'''class SpaManager{
+ sm {
+  SpaManager{
+    Jacuzzi{
+    	Off{
+       		on -> Jacuzzi.On;   
+        }
+      
+      On{
+        off -> Jacuzzi.Off;
+        
+        Level1{
+         up -> Level2; 
+        }
+        
+        Level2{
+         up -> Level3;
+         down -> Level1;
+        }
+        
+        Level3{
+         down -> Level2; 
+        }
+        
+        pause -> Paused;
+        
+        setPattern(PatternType type) -> Jacuzzi.On.H;
+      }
+      
+      Paused{
+       off -> Jacuzzi.Off;
+        
+        after2min -> Jacuzzi.On.H;
+      }
+    }
+    ||
+    Sauna{
+     Off{
+       on -> Sauna.On;
+     }
+      
+      On{
+        off -> Sauna.Off;
+        
+        Heater{
+        	Heat{
+              [temp>=90] -> Heater.Idle;
+            }
+          
+          Idle{
+       		[temp < 85] -> Heat;     
+          }
+        }
+        ||
+          Fan{
+          Off{
+           [humidity > 0.40 && exceedTime>3] -> Fan.On; 
+          }
+          
+          On{
+           after5min -> Fan.Off; 
+          }
+        }
+        ||
+          Water{
+          Idle{
+           	 disperse [humidity<0.04 && !Fan.On && timeSinceLast>15] -> Water.Idle;
+          }
+        }
+      }
+    }
+  }
+ }
+}'''
+    },
+    "Dishwasher" : 
+        {
+        "system_description": dishwasher_winter_2019,
+        "umple_code_solution":'''class Dishwasher {
+  status {
+    state0 {
+      doorState {
+        Closed {
+          open -> Open;
+          lock -> Locked;
+        }
+        Open {
+          close -> Closed;
+        }
+        Locked {
+          unlock -> Closed;
+        }
+      }
+      ||
+      washingState {
+        Idle {
+          selectProgram(n) [n >= 1] -> /{r=n;} Idle;
+          toggleDryingTime -> /{if (dT=20) dT=40; else dT = 20} Idle;
+          start [door.isClosed()] -> /{door.lock();c=1;} Cleaning;
+        }
+        Suspended {
+          close -> Drying;
+          after(5) -> Idle;
+        }
+        Drying {
+          extendDryingTime -> /{dT=40;} Drying;
+          open -> Suspended;
+          after(dT) -> Idle;
+        }
+        Cleaning {
+          Intake {
+            entry/{} -> Washing;
+          }
+          Washing {
+            after(10) -> Drain;
+          }
+          Drain {
+            [c < r] ->/{c++;} Intake;
+            [c >= r] -> FinalCleaning;
+          }
+          FinalCleaning {
+            entry/{door.unlock();} -> Drying;
+          }
+          toggleDryingTime -> /{if (dT=20) dT=40; else dT = 20} Cleaning.H;
+        }
+      }
+    }
+  }
+}'''
+    },
     "printer_winter_2017": {
         "system_description": printer_winter_2017,
         "umple_code_solution": '''class Printer{
