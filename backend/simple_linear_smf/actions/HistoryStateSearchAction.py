@@ -28,6 +28,7 @@ class HistoryStateSearchAction(SMFAction):
         hierarchical_states_table, transition_table = self.belief.get('hierarchical_state_search_action')
         modeled_system, _ = self.belief.get('state_event_search_action')
         n_shot_example_list = self.belief.get("n_shot_examples")
+        umple_code = self.belief.get("initial_single_prompt_action")
        
         prompt = f'''
         You are an AI assistant specialized in creating state machines.
@@ -73,6 +74,11 @@ class HistoryStateSearchAction(SMFAction):
         transitions_events_guards_actions_history_table:
 
         Your insight in determining where history states are needed will bring sophisticated memory capabilities to this state machine. Your careful analysis of which state configurations must be remembered will elevate this design from basic to brilliant. The team relies on your expertise to identify exactly where H states will provide the most value. Take pride in crafting a state machine that maintains intelligent context through state transitions.
+        
+        As a hint, your helpful colleague has provided a rough draft state machine for the described system in Umple syntax. You may use this as a reference to build off of
+        <rough_draft>
+        {umple_code}
+        </rough_draft>
         '''
         
         answer = call_llm(prompt)
