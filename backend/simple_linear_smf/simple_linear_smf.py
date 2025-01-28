@@ -15,6 +15,7 @@ from mermaid.graph import Graph
 sys.path.append(os.path.dirname(__file__))
 sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
 
+from actions.InitialSinglePromptAction import InitialSinglePromptAction
 from actions.StateEventSearchAction import StateEventSearchAction
 from actions.ParallelRegionSearchAction import ParallelStateSearchAction
 from actions.TransitionsGuardsSearchAction import TransitionsGuardsSearchAction
@@ -32,7 +33,7 @@ from resources.environmental_impact.impact_tracker import tracker
 from resources.n_shot_examples_simple_linear import n_shot_examples
 
 # Default description if not ran with Chainlit
-description = spa_manager_winter_2018
+description = chess_clock_fall_2019
 
 def run_simple_linear_smf(system_prompt):
     """
@@ -71,6 +72,10 @@ def run_simple_linear_smf(system_prompt):
     belief.set("n_shot_examples", n_shot_examples_simple_linear)
 
     # Sherpa actions of the Linear State Machine Framework
+    initial_single_prompt_action = InitialSinglePromptAction(usage="create a base rough draft UML state machine in Umple syntax",
+                                                             belief=belief,
+                                                             description=system_prompt,
+                                                             log_file_path=log_file_path)
     state_event_state_action = StateEventSearchAction(usage="identifying events in problem description for state machine", 
                                                       belief=belief, 
                                                       description=system_prompt,
@@ -106,6 +111,7 @@ def run_simple_linear_smf(system_prompt):
 
     # mapping between the names of Sherpa actions and their Action class
     action_map = {
+        initial_single_prompt_action.name: initial_single_prompt_action,
         state_event_state_action.name: state_event_state_action,
         parallel_state_action.name: parallel_state_action,
         transitions_guards_action.name: transitions_guards_action,
@@ -118,6 +124,7 @@ def run_simple_linear_smf(system_prompt):
 
     # states of the Linear State Machine Framework
     states = [
+                "InitialSinglePrompt",
                 "SearchStatesEvents", 
                 "ParallelRegions", 
                 "TransitionsGuards", 
@@ -128,10 +135,14 @@ def run_simple_linear_smf(system_prompt):
                 "SanityCheck", 
                 "Done"
             ]
-    initial = "SearchStatesEvents"
+    initial = "InitialSinglePrompt"
 
     # create Sherpa state machine and set the task for creating a UML State Machine
-    sm = SherpaStateMachine(states=states, transitions=transitions, initial=initial, action_map=action_map, sm_cls=HierarchicalGraphMachine)
+    sm = SherpaStateMachine(states=states, 
+                            transitions=transitions, 
+                            initial=initial, 
+                            action_map=action_map, 
+                            sm_cls=HierarchicalGraphMachine)
     belief.state_machine = sm
     belief.set_current_task(Event(EventType.task, "user", "User wants to generate a UML State Machine from the provided system description and display the results at the end"))
 
