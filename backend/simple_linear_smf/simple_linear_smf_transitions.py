@@ -1,3 +1,11 @@
+# step 0: generate a base rough draft state machine for the simple linear SMF to build off of
+initial_single_prompt = {
+  "trigger": "start_initial_single_prompt",
+  "source": "InitialSinglePrompt",
+  "dest": "SearchStatesEvents",
+  "before": "initial_single_prompt_action",
+}
+
 # step 1: identify the states and events of the UML State Machine in a "From State" to "To State" manner using StateEventSearchAction
 states_events = {
     "trigger": "start_state_event_search",
@@ -63,6 +71,7 @@ sanity_check = {
 }
 
 transitions = [
+                initial_single_prompt,
                 states_events, 
                 parallel_regions, 
                 transition_guards, 
