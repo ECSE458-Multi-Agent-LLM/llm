@@ -82,6 +82,20 @@ class EventDrivenStateSearchAction(SMFAction):
 
                 It is also extremely important that states do not behave like actions. States should not do things, they should be doing or being things. For example, don't use "Stop at X" as an example, but rather "At X"
                 
+                Sometimes you may come across events that are dependent on eachother. 
+                For example, let's say you have event X and Y, except that event Y can only take place after event X. 
+                In this case, consider making them actual states in addition to keeping the events. 
+                They could potentially be treated separately from the the other states, as a parallel region.
+                For example, if you have state A with event XY, you can have state A, X, Y, in addition to event XY.
+
+                Don't get too caught up with what the focus of the state machine is. We can focus on multiple aspects of the system in parallel.
+                Also, be as granular as you can. If you can think of an event affecting potential states, then include them, even if they seem irrelvant to the focus of the system.
+                
+                Also if in an event does something to component, include the IF AND ONLY IF the component's states are included. For example, if you have an event where something is happening to something else like "Open Window", then it is of utmost importance that the "Window"'s states are included as states "Window Open", "Window Closed" and not only in events "Open Window". If this rule is not respected, your answer will be rejected. You have to respect this rule even if you don't think they add anything to the state machine, or are irrelant.
+
+                Sometimes you may find a state XY, but the model could reflect the system more accurately if they were to be split into state X and Y. To identify these, consider if state X and Y would have the same transitions. If yes, then keep XY, otherwise split them.
+                Keep in mind, sometimes you have a certain state A. And then an event that basically keeps the system in state A for longer. In such cases, do not create a new state A_extended. Keep state A, and add a transition that goes back to itself.
+    
                 Remember to keep your answer concise and focused on the required output. Accuracy is crucial; an incorrect answer could result in serious consequences for the project and your professional reputation.
 
                 As you work on this task, imagine the satisfaction of creating a precise and valuable UML state machine that will greatly benefit the development team and end-users. Your expertise in this area is highly valued, and your contribution will make a significant impact on the project's success.
