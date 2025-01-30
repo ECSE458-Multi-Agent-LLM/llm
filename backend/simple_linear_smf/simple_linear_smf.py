@@ -20,6 +20,7 @@ from actions.ParallelRegionSearchAction import ParallelStateSearchAction
 from actions.TransitionsGuardsSearchAction import TransitionsGuardsSearchAction
 from actions.ActionSearchAction import ActionSearchAction
 from actions.HierarchicalStateSearchAction import HierarchicalStateSearchAction
+from actions.HierarchicalInitialStateSearch import HierarchicalInitialStateSearchAction
 from actions.HistoryStateSearchAction import HistoryStateSearchAction
 from actions.FinalSanityCheckAction import FinalSanityCheckAction
 from actions.InitialStateSearchAction import InitialStateSearchAction
@@ -91,6 +92,10 @@ def run_simple_linear_smf(system_prompt):
                                                               belief=belief, 
                                                               description=system_prompt,
                                                               log_file_path=log_file_path)
+    hierarchical_initial_states_search_action = HierarchicalInitialStateSearchAction(usage="identifying hierarchical intial states for state machine", 
+                                                            belief=belief, 
+                                                            description=system_prompt,
+                                                            log_file_path=log_file_path)
     history_state_action = HistoryStateSearchAction(usage="identifying history states in problem description for state machine", 
                                                     belief=belief, 
                                                     description=system_prompt,
@@ -111,6 +116,7 @@ def run_simple_linear_smf(system_prompt):
         transitions_guards_action.name: transitions_guards_action,
         action_search_action.name: action_search_action,
         hierarchical_state_action.name: hierarchical_state_action,
+        hierarchical_initial_states_search_action.name: hierarchical_initial_states_search_action,
         history_state_action.name: history_state_action,
         initial_state_search_action.name: initial_state_search_action,
         sanity_check_action.name: sanity_check_action
@@ -123,6 +129,7 @@ def run_simple_linear_smf(system_prompt):
                 "TransitionsGuards", 
                 "FiguringActions", 
                 "HierarchicalStates", 
+                "HierarchicalInitialStateSearch",
                 "HistoryStates", 
                 "InitialStateSearch",
                 "SanityCheck", 
@@ -143,10 +150,12 @@ def run_simple_linear_smf(system_prompt):
     qa_agent.run()
     
     initial_state = belief.get("initial_state_search_action")
+    hierarchical_initial_states = belief.get("hierarchical_initial_state_search_action")
+
     create_simple_linear_gsm_diagram(
         *belief.get("sanity_check_action"),
         initial_state,
-        hierarchical_initial_states={},
+        hierarchical_initial_states=hierarchical_initial_states,
         diagram_file_path=diagram_file_path
     )
 

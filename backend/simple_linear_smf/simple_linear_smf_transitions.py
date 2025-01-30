@@ -34,11 +34,19 @@ actions = {
 hierarchical_states = {
     "trigger": "start_hierarchical_states",
     "source": "HierarchicalStates",
-    "dest": "HistoryStates",
+    "dest": "HierarchicalInitialStateSearch",
     "before": "hierarchical_state_search_action",
 }
 
-# step 6: identify history states using HistoryStateSearchAction
+# step 6: identify hierarchal initial states
+hierarchical_initial_state_search = {
+    "trigger": "start_hierarchical_initial_state_search",
+    "source": "HierarchicalInitialStateSearch",
+    "dest": "HistoryStates",
+    "before": "hierarchical_initial_state_search_action"
+}
+
+# step 7: identify history states using HistoryStateSearchAction
 history_states = {
     "trigger": "start_history_states",
     "source": "HistoryStates",
@@ -46,7 +54,7 @@ history_states = {
     "before": "history_state_search_action",
 }
 
-# step 7: identify state machine initial state
+# step 8: identify state machine initial state
 initial_state_search = {
     "trigger": "start_initial_state_search",
     "source": "InitialStateSearch",
@@ -54,7 +62,7 @@ initial_state_search = {
     "before": "initial_state_search_action",
 }
 
-# step 8: ask LLM to revise its created tables using FinalSanityCheckAction
+# step 9: ask LLM to revise its created tables using FinalSanityCheckAction
 sanity_check = {
     "trigger": "start_sanity_check",
     "source": "SanityCheck",
@@ -68,6 +76,7 @@ transitions = [
                 transition_guards, 
                 actions, 
                 hierarchical_states,
+                hierarchical_initial_state_search,
                 history_states,
                 initial_state_search,
                 sanity_check
