@@ -33,7 +33,7 @@ from resources.environmental_impact.impact_tracker import tracker
 from resources.n_shot_examples_simple_linear import n_shot_examples
 
 # Default description if not ran with Chainlit
-description = chess_clock_fall_2019
+description = spa_manager_winter_2018
 
 def run_simple_linear_smf(system_prompt):
     """
@@ -48,6 +48,8 @@ def run_simple_linear_smf(system_prompt):
     file_prefix = f'output_simple_linear_{time.strftime("%Y_%m_%d_%H_%M_%S")}'
     log_file_name = f"{file_prefix}.txt"
     log_file_path = os.path.join(log_base_dir, log_file_name)
+    generated_umple_code_path = os.path.join(log_base_dir, f"{file_prefix}.ump")
+    umple_jar_path = os.path.join(os.path.dirname(__file__), "..", "resources", "umple.jar")
 
     # construct the diagram file path
     diagram_base_dir = os.path.join(os.path.dirname(__file__), "..", "resources", "simple_linear_diagrams")
@@ -75,7 +77,10 @@ def run_simple_linear_smf(system_prompt):
     initial_single_prompt_action = InitialSinglePromptAction(usage="create a base rough draft UML state machine in Umple syntax",
                                                              belief=belief,
                                                              description=system_prompt,
-                                                             log_file_path=log_file_path)
+                                                             log_file_path=log_file_path,
+                                                             generated_umple_code_path=generated_umple_code_path,
+                                                             umple_jar_path=umple_jar_path,
+                                                             log_base_dir=log_base_dir)
     state_event_state_action = StateEventSearchAction(usage="identifying events in problem description for state machine", 
                                                       belief=belief, 
                                                       description=system_prompt,
