@@ -55,11 +55,13 @@ class TransitionsGuardsSearchAction(SMFAction):
 
         Your skill in crafting precise guard conditions protects the integrity of our state machine. Each condition you define creates clear boundaries for state behavior. Your attention to detail prevents unwanted state transitions and ensures system stability.
         
-        As a hint, your helpful colleague has provided a rough draft state machine for the described system in Umple syntax. You may use this as a reference to build off of
+        As a hint, your helpful colleague has provided a rough draft state machine for the described system in Umple syntax. You may use this as a reference to build off of. In particular, you MUST examine the guards that your colleague has constructed on transitions. As a reference, guards are represented in Umple as [condition]; this condition should be entered in the "Guard" column in your table output.
         <rough_draft>
         {umple_code}
         </rough_draft>
         '''
+
+        self.log(prompt)
 
         response = call_llm(prompt)
         transition_guard_table = extract_transitions_guards_table(response, True)
