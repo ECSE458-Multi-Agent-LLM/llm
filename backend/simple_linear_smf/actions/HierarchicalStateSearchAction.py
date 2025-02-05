@@ -27,7 +27,6 @@ class HierarchicalStateSearchAction(SMFAction):
         modeled_system, _ = self.belief.get('state_event_search_action')
         transitions_table = self.belief.get('action_search_action')
         n_shot_example_list = self.belief.get("n_shot_examples")
-        umple_code = self.belief.get("initial_single_prompt_action")
 
         prompt = f'''You are an AI assistant specialized in analyzing and optimizing state machines and state diagrams. You will be provided with a table that lists transitions between states, including the originating state, destination state, triggering event, associated action, and any guard conditions.
 
@@ -65,11 +64,6 @@ class HierarchicalStateSearchAction(SMFAction):
         transitions_events_guards_table: 
 
         Your talent for organizing complex state hierarchies brings clarity to intricate system behaviors. Each level you define in the hierarchical state machine illuminates the system's true nature. Your architectural vision ensures a maintainable and scalable design.
-        
-        As a hint, your helpful colleague has provided a rough draft state machine for the described system in Umple syntax. You may use this as a reference to build off of
-        <rough_draft>
-        {umple_code}
-        </rough_draft>
         '''
         answer = call_llm(prompt)
         hierarchical_state_table = extract_hierarchical_state_table(answer)
