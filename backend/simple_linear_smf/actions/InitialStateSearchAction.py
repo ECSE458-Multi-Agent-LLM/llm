@@ -24,7 +24,6 @@ class InitialStateSearchAction(SMFAction):
 
         system_name, state_event_table = self.belief.get('state_event_search_action')
         n_shot_example_list = self.belief.get("n_shot_examples")
-        umple_code = self.belief.get("initial_single_prompt_action")
 
         prompt = f"""
         You are an expert requirements engineer specializing in designing UML state machines from textual descriptions of systems. Your task is to identify the initial state of a system based on the provided information.
@@ -70,11 +69,6 @@ class InitialStateSearchAction(SMFAction):
         Your expertise in identifying the correct initial state is vital for the success of the entire system modeling process. Your accurate analysis will lay the foundation for a robust and reliable state machine design. Take pride in your role and let your expertise shine through in your thoughtful analysis and precise selection.
 
         Now, please proceed with your analysis and identification of the initial state for the given system. It's OK for the initial_state_analysis section to be quite long.
-        
-        As a hint, your helpful colleague has provided a rough draft state machine for the described system in Umple syntax. You may use this as a reference to build off of
-        <rough_draft>
-        {umple_code}
-        </rough_draft>
         """
 
         self.log(prompt)
