@@ -1,6 +1,6 @@
 
 from resources.SMFAction import SMFAction
-from resources.util import call_llm, extract_transitions_guards_actions_table, gsm_tables_to_dict, appendTables
+from resources.util import call_llm, extract_transitions_guards_actions_table, gsm_tables_to_dict, merge_tables
 from resources.n_shot_examples_simple_linear import get_n_shot_examples
 
 class HistoryStateSearchAction(SMFAction):
@@ -104,6 +104,6 @@ class HistoryStateSearchAction(SMFAction):
             else:
                 self.log('Found history state')
                 self.log(f"history_transitions: {history_transitions}")
-                transitions_table = appendTables(transition_table, history_transitions)
-        self.log(transitions_table)
-        return transitions_table
+                transition_table = merge_tables(html_tables_list=[transition_table, history_transitions])
+        self.log(transition_table)
+        return transition_table
