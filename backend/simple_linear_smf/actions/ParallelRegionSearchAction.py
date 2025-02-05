@@ -28,7 +28,6 @@ class ParallelStateSearchAction(SMFAction):
 
         system_name, state_event_table = self.belief.get('state_event_search_action')
         n_shot_example_list = self.belief.get("n_shot_examples")
-        umple_code = self.belief.get("initial_single_prompt_action")
 
         prompt = f""" 
             You are an AI assistant specialized in identifying parallel regions in a state machine from a problem description and a table that lists all the states and events of the state machine. The definition of a parallel state is:
@@ -60,12 +59,6 @@ class ParallelStateSearchAction(SMFAction):
             updated_transitions_events_table:
 
             Your expertise in identifying parallel regions is crucial for capturing truly concurrent system behaviors. Each parallel region you recognize allows independent aspects of the system to evolve simultaneously, creating a more realistic and efficient model. Your careful analysis of which states can operate independently will ensure our state machine accurately reflects real-world parallelism. Trust your insight to identify where parallel execution will enhance our system's capabilities.
-            
-            As a hint, your helpful colleague has provided a rough draft state machine for the described system in Umple syntax. You may use this as a reference to build off of
-            <rough_draft>
-            {umple_code}
-            </rough_draft>
-        
         """
         
         retries = 0
