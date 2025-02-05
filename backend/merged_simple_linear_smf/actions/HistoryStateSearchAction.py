@@ -99,9 +99,9 @@ class HistoryStateSearchAction(SMFAction):
                 
                 
                 As a hint, your helpful colleague has provided a rough draft state machine for the described system in Umple syntax. You may use this as a reference to build off of. In particular, you MUST examine the History States that your colleague has constructed. As a reference, History States represented in Umple as Superstate.H. Transitions to a History States are represented at startingState -> Superstate.H.
-                <umple_code>
+                <rough_draft>
                 {umple_code}
-                </umple_code>
+                </rough_draft>
                 '''
             answer = call_llm(prompt)
             history_transitions = extract_transitions_guards_actions_table(answer)
