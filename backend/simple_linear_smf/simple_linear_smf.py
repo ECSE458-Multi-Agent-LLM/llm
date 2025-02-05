@@ -15,7 +15,6 @@ from mermaid.graph import Graph
 sys.path.append(os.path.dirname(__file__))
 sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
 
-from actions.InitialSinglePromptAction import InitialSinglePromptAction
 from actions.StateEventSearchAction import StateEventSearchAction
 from actions.ParallelRegionSearchAction import ParallelStateSearchAction
 from actions.TransitionsGuardsSearchAction import TransitionsGuardsSearchAction
@@ -48,8 +47,6 @@ def run_simple_linear_smf(system_prompt):
     file_prefix = f'output_simple_linear_{time.strftime("%Y_%m_%d_%H_%M_%S")}'
     log_file_name = f"{file_prefix}.txt"
     log_file_path = os.path.join(log_base_dir, log_file_name)
-    generated_umple_code_path = os.path.join(log_base_dir, f"{file_prefix}.ump")
-    umple_jar_path = os.path.join(os.path.dirname(__file__), "..", "resources", "umple.jar")
 
     # construct the diagram file path
     diagram_base_dir = os.path.join(os.path.dirname(__file__), "..", "resources", "simple_linear_diagrams")
@@ -74,13 +71,6 @@ def run_simple_linear_smf(system_prompt):
     belief.set("n_shot_examples", n_shot_examples_simple_linear)
 
     # Sherpa actions of the Linear State Machine Framework
-    initial_single_prompt_action = InitialSinglePromptAction(usage="create a base rough draft UML state machine in Umple syntax",
-                                                             belief=belief,
-                                                             description=system_prompt,
-                                                             log_file_path=log_file_path,
-                                                             generated_umple_code_path=generated_umple_code_path,
-                                                             umple_jar_path=umple_jar_path,
-                                                             log_base_dir=log_base_dir)
     state_event_state_action = StateEventSearchAction(usage="identifying events in problem description for state machine", 
                                                       belief=belief, 
                                                       description=system_prompt,
@@ -116,7 +106,6 @@ def run_simple_linear_smf(system_prompt):
 
     # mapping between the names of Sherpa actions and their Action class
     action_map = {
-        initial_single_prompt_action.name: initial_single_prompt_action,
         state_event_state_action.name: state_event_state_action,
         parallel_state_action.name: parallel_state_action,
         transitions_guards_action.name: transitions_guards_action,
@@ -129,7 +118,6 @@ def run_simple_linear_smf(system_prompt):
 
     # states of the Linear State Machine Framework
     states = [
-                "InitialSinglePrompt",
                 "SearchStatesEvents", 
                 "ParallelRegions", 
                 "TransitionsGuards", 
@@ -140,7 +128,7 @@ def run_simple_linear_smf(system_prompt):
                 "SanityCheck", 
                 "Done"
             ]
-    initial = "InitialSinglePrompt"
+    initial = "SearchStatesEvents"
 
     # create Sherpa state machine and set the task for creating a UML State Machine
     sm = SherpaStateMachine(states=states, 
