@@ -29,7 +29,6 @@ class HistoryStateSearchAction(SMFAction):
         superstates = [state for state in gsm_tables_to_dict(hierarchical_states_table, None, None, nesting = False)[0] if isinstance(state, dict)]
         modeled_system, _ = self.belief.get('state_event_search_action')
         n_shot_example_list = self.belief.get("n_shot_examples")
-        umple_code = self.belief.get("initial_single_prompt_action")
        
         for superstate in superstates:
             prompt = f'''
@@ -96,12 +95,6 @@ class HistoryStateSearchAction(SMFAction):
                 {get_n_shot_examples(n_shot_example_list, ["system_description", "hierarchical_state_table", "transitions_events_guards_actions_table", "transitions_events_guards_actions_history_table"])}
 
                 Remember, your analysis and decision are critical for the correct implementation of this state machine. The success of the entire system design depends on your expertise and attention to detail. Your concise and accurate assessment will greatly impact the efficiency and reliability of the final product.
-                
-                
-                As a hint, your helpful colleague has provided a rough draft state machine for the described system in Umple syntax. You may use this as a reference to build off of. In particular, you MUST examine the History States that your colleague has constructed. As a reference, History States represented in Umple as Superstate.H. Transitions to a History States are represented at startingState -> Superstate.H.
-                <umple_code>
-                {umple_code}
-                </umple_code>
                 '''
             answer = call_llm(prompt)
             history_transitions = extract_transitions_guards_actions_table(answer)
