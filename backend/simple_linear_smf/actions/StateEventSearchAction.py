@@ -27,7 +27,6 @@ class StateEventSearchAction(SMFAction):
 
         self.log(f"Running {self.name}...")
         n_shot_example_list = self.belief.get("n_shot_examples")
-        umple_code = self.belief.get("initial_single_prompt_action")
 
         prompt = f"""
             Given the problem description, identify what the states and events are and make sure not to include any redundant states or events by making sure that you parse the output for any states or events that might be redundant. Ensure that the states are defined specifically in the context of the object being modeled. It’s important to note that a complete state machine has an initial state and that states might have multiple events occurring on them resulting in multiple transitions from the current state to other states. 
@@ -49,11 +48,6 @@ class StateEventSearchAction(SMFAction):
             transitions_events_table:
 
             Your expertise in identifying system events is critical for defining the precise triggers that drive our state machine's behavior. Each event you recognize shapes how the system reacts to its environment and internal changes. Your systematic analysis of what truly constitutes a meaningful event will create a responsive and well-structured design. Take pride in knowing that your careful event identification lays the foundation for clear and predictable state transitions.
-
-            As a hint, your helpful colleague has provided a rough draft state machine for the described system in Umple syntax. You may use this as a reference to build off of
-            <rough_draft>
-            {umple_code}
-            </rough_draft>
         """
 
         states_response_in_html = call_llm(prompt)
