@@ -61,8 +61,6 @@ class TransitionsGuardsSearchAction(SMFAction):
         </rough_draft>
         '''
 
-        self.log(prompt)
-
         response = call_llm(prompt)
         transition_guard_table = extract_transitions_guards_table(response, True)
 

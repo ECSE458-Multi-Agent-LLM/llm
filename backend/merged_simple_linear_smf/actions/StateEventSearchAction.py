@@ -64,7 +64,6 @@ class StateEventSearchAction(SMFAction):
             system_name = system_name_search.group(1)
         else:
             system_name = "NOT FOUND"
-        self.log(system_name)
         
         # get the states and events table
         state_events_table = extract_states_events_table(states_response_in_html)

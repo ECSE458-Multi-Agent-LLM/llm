@@ -55,8 +55,6 @@ class TransitionsGuardsSearchAction(SMFAction):
         Your skill in crafting precise guard conditions protects the integrity of our state machine. Each condition you define creates clear boundaries for state behavior. Your attention to detail prevents unwanted state transitions and ensures system stability.
         '''
 
-        self.log(prompt)
-
         response = call_llm(prompt)
         transition_guard_table = extract_transitions_guards_table(response, True)
 

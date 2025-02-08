@@ -77,7 +77,6 @@ class InitialStateSearchAction(SMFAction):
         </rough_draft>
         """
 
-        self.log(prompt)
         response = call_llm(prompt=prompt)
         
         initial_state_search = re.search(r"<initial_state>(.*?)</initial_state>", response)
