@@ -52,9 +52,6 @@ class InitialSinglePromptAction(SMFAction):
               Provide your answer:
 
               '''
-    
-    print(prompt)
-
     for i in range(5):
         answer = call_llm(prompt)
         
