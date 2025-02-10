@@ -15,7 +15,7 @@ from mermaid.graph import Graph
 sys.path.append(os.path.dirname(__file__))
 sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
 
-from actions.InitialSinglePromptAction import InitialSinglePromptAction
+from resources.InitialSinglePromptAction import InitialSinglePromptAction
 from actions.StateEventSearchAction import StateEventSearchAction
 from actions.ParallelRegionSearchAction import ParallelStateSearchAction
 from actions.TransitionsGuardsSearchAction import TransitionsGuardsSearchAction
