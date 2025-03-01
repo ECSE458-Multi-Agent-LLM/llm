@@ -51,7 +51,7 @@ def choose_model():
         except ValueError:
             print("Invalid input. Please enter a number (1, 2, 3, or 4).")
 
-def call_llm(prompt, max_tokens=1200, temperature=0.01):
+def call_llm(prompt, max_tokens=1200, temperature=0.01, seed=0):
     """
     The call_llm function calls the specified LLM with a specified prompt,
     max_tokens, and temperature, and returns the string response of the LLM
@@ -63,7 +63,8 @@ def call_llm(prompt, max_tokens=1200, temperature=0.01):
         messages=[{"role": "system", "content": "You are a programming assistant specialized in generating HTML content. Your task is to create a state machine representation using HTML tables."},
                   {"role": "user", "content": prompt}],
         temperature=temperature,
-        max_tokens=max_tokens
+        max_tokens=max_tokens,
+        seed=seed
     )
 
     if llm.current_llm == "openai:gpt-4o":
