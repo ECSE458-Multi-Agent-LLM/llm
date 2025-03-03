@@ -11,3 +11,4 @@ vertexai
 ecologits
 iPython
 graphviz
+pydantic==2.9.2

@@ -49,6 +49,8 @@ Our solution embeds a state machine within the LLM decision-making process to:
 
 - Python 3.8+
 - API Key for the LLM you will use
+- Graphviz installed on the machine
+- Java
 
 ### Setup
 
