@@ -81,22 +81,18 @@ def extract_html_tables(llm_response : str) -> list[Tag]:
     A list of BeautifulSoup tags are returned so tables can be further
     processed
     """
-    # extract the content within the ```html code blocks using regex
-    code_blocks = re.findall(r'```html(.*?)```', llm_response, re.DOTALL)
-    
     tables = []
     
     # for each HTML code block, parse and extract the tables
-    for block in code_blocks:
-        # parse the HTML content
-        soup = BeautifulSoup(block, 'html.parser')
-        
-        # find all <table> elements from parsed elements
-        table_elements = soup.find_all('table')
-        
-        # extract each table's HTML and add to list of tables
-        for table in table_elements:
-            tables.append(table)
+    # parse the HTML content
+    soup = BeautifulSoup(llm_response, 'html.parser')
+    
+    # find all <table> elements from parsed elements
+    table_elements = soup.find_all('table')
+    
+    # extract each table's HTML and add to list of tables
+    for table in table_elements:
+        tables.append(table)
     
     return tables
 
