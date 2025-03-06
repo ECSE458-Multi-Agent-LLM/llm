@@ -8,3 +8,5 @@ venv/
 *.png
 *.pyc
 *output*
+
+sherpa/
