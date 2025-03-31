@@ -131,7 +131,11 @@ def run_simple_linear_smf(system_prompt):
     initial = "SearchStatesEvents"
 
     # create Sherpa state machine and set the task for creating a UML State Machine
-    sm = SherpaStateMachine(states=states, transitions=transitions, initial=initial, action_map=action_map, sm_cls=HierarchicalGraphMachine)
+    sm = SherpaStateMachine(states=states, 
+                            transitions=transitions, 
+                            initial=initial, 
+                            action_map=action_map, 
+                            sm_cls=HierarchicalGraphMachine)
     belief.state_machine = sm
     belief.set_current_task(Event(EventType.task, "user", "User wants to generate a UML State Machine from the provided system description and display the results at the end"))
 

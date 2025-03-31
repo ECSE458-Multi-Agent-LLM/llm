@@ -1,6 +1,6 @@
 
 from resources.SMFAction import SMFAction
-from resources.util import call_llm, extract_transitions_guards_table
+from resources.util import call_llm, extract_transitions_guards_actions_table, gsm_tables_to_dict, merge_tables
 from resources.n_shot_examples_simple_linear import get_n_shot_examples
 
 class HistoryStateSearchAction(SMFAction):
@@ -26,61 +26,84 @@ class HistoryStateSearchAction(SMFAction):
         """
         self.log(f"Running {self.name}...")
         hierarchical_states_table, transition_table = self.belief.get('hierarchical_state_search_action')
+        superstates = [state for state in gsm_tables_to_dict(hierarchical_states_table, None, None, nesting = False)[0] if isinstance(state, dict)]
         modeled_system, _ = self.belief.get('state_event_search_action')
         n_shot_example_list = self.belief.get("n_shot_examples")
        
-        prompt = f'''
-        You are an AI assistant specialized in creating state machines.
-        
-        Objective:
-        Given the system description, system being modeled and the hierarchical states table and transitions table, determine whether each parent (composite) state in the hierarchical state machine requires a history state to remember the last active substate after a transition. 
+        for superstate in superstates:
+            prompt = f'''
+                You are an expert requirements engineer specializing in UML state machine design. Your task is to analyze a given system description and determine whether a specified superstate requires a history state. This analysis is crucial for creating accurate and efficient state machine models.
 
-        Definitions:
+                Here is the system you need to analyze:
 
-            •	History State: A mechanism in state machines that allows a composite state to remember its last active substate when re-entered, instead of starting from its initial substate.
+                <system_name>
+                {modeled_system}
+                </system_name>
 
-        Criteria for Requiring a History State:
+                <system_description>
+                {self.description}
+                </system_description>
 
-            1.	Transitions Targeting the Parent State: A history state is needed if there are transitions to a parent state from outside its hierarchy.
-            2.	Resuming Previous Substate: The system’s behavior requires resuming the last active substate rather than starting from the initial substate upon re-entry.
+                Please carefully review the following transition table for the system:
 
-        Instructions:
+                <transitions_table>
+                {transition_table}
+                </transitions_table>
 
-            1.	Analyze the System:
-                Review the system description and the modeled system provided below.
-                Identify all parent (composite) states and their substates.
-            2.	Identify Transitions:
-                Find all transitions that target parent states from outside their hierarchy.
-                Determine if these transitions should resume at the last active substate.
-            3.	Determine the Need for History States:
-                For each parent state, decide if a history state is required based on the criteria.
-            4.	Output Format:
-                If no history states are required, output: NONE.
-                If history states are required, update the transitions table to include the history state by appending another row that includes the history state:
-            
-        {get_n_shot_examples(n_shot_example_list, ["system_description", "hierarchical_state_table", "transitions_events_guards_actions_table", "transitions_events_guards_actions_history_table"])}
-        
-        Example:
+                You need to determine if the following superstate requires a history state:
 
-        system_description: {self.description}
+                <superstate_inspected_for_history_state>
+                {superstate["name"]}
+                </superstate_inspected_for_history_state>
 
-        system_name: {modeled_system}
+                These are the substates associated with the superstate:
 
-        hierarchical_state_table: {hierarchical_states_table}
+                <substates_inspected_for_history_state>
+                {superstate["children"]}
+                </substates_inspected_for_history_state>
 
-        transitions_events_guards_actions_table: {transition_table}
+                Instructions:
+                1. Analyze the system description, focusing on the behavior related to the specified superstate.
+                2. Examine the transition table, paying close attention to transitions involving the superstate and its substates.
+                3. Consider the criteria for requiring a history state:
+                a. Are there transitions targeting substates from outside a hierarchy?
+                b. Does the system's behavior require resuming the last active substate rather than starting from the initial substate upon re-entry?
+                4. Make a decision on whether the superstate needs a history state.
+                5. If a history state is needed, create a table listing all transitions to the history state triggered by one of the events in the events table.
 
-        transitions_events_guards_actions_history_table:
+                Please show your reasoning process inside <state_machine_analysis> tags. In your analysis:
+                1. List all transitions involving the superstate and its substates, numbering each one.
+                2. Identify transitions targeting the parent state from outside its hierarchy.
+                3. Analyze whether the system's behavior requires resuming the last active substate upon re-entry.
+                4. Consider arguments for and against the need for a history state.
 
-        Your insight in determining where history states are needed will bring sophisticated memory capabilities to this state machine. Your careful analysis of which state configurations must be remembered will elevate this design from basic to brilliant. The team relies on your expertise to identify exactly where H states will provide the most value. Take pride in crafting a state machine that maintains intelligent context through state transitions.
-        '''
-        
-        answer = call_llm(prompt)
-        
-        if "NONE" in answer:
-            self.log(f"History State updated transitions: {transition_table}")
-            return transition_table
-        else:
-            rv = extract_transitions_guards_table(answer, True)
-            self.log(rv)
-            return rv
+                Be thorough but concise in your analysis. It's OK for this section to be quite long.
+
+                If the superstate does not require a history state, output "NO_HISTORY_STATE".
+
+                If a history state is needed, present the table in the following HTML format:
+
+                <history_state_table>
+                <table border="1">
+                <tr><th>From State</th><th>To State</th><th>Event</th><th>Guard</th><th>Action</th></tr>
+                <tr><td>[From State]</td><td>SuperstateName.H</td><td>[Event]</td><td>[Guard]</td><td>[Action]</td></tr>
+                </table>
+                </history_state_table>
+
+                Note: The events in the Event column MUST be part of the provided event table.
+
+                {get_n_shot_examples(n_shot_example_list, ["system_description", "hierarchical_state_table", "transitions_events_guards_actions_table", "transitions_events_guards_actions_history_table"])}
+
+                Remember, your analysis and decision are critical for the correct implementation of this state machine. The success of the entire system design depends on your expertise and attention to detail. Your concise and accurate assessment will greatly impact the efficiency and reliability of the final product.
+                '''
+            answer = call_llm(prompt)
+            history_transitions = extract_transitions_guards_actions_table(answer)
+            if not history_transitions:
+                self.log('Not Found history state')
+                continue
+            else:
+                self.log('Found history state')
+                self.log(f"history_transitions: {history_transitions}")
+                transition_table = merge_tables(html_tables_list=[transition_table, history_transitions])
+        self.log(transition_table)
+        return transition_table
