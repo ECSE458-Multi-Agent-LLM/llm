@@ -51,7 +51,7 @@ def choose_model():
         except ValueError:
             print("Invalid input. Please enter a number (1, 2, 3, or 4).")
 
-def call_llm(prompt, max_tokens=1200, temperature=0.01):
+def call_llm(prompt, max_tokens=1200, temperature=0.01, seed=0):
     """
     The call_llm function calls the specified LLM with a specified prompt,
     max_tokens, and temperature, and returns the string response of the LLM
