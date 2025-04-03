@@ -56,7 +56,7 @@ class StateEventSearchAction(SMFAction):
             </rough_draft>
         """
 
-        states_response_in_html = call_llm(prompt)
+        states_response_in_html = call_llm(prompt, temperature=0.5)
 
         system_name_search = re.search(r"<system_name>(.*?)</system_name>", states_response_in_html)
 
