@@ -63,8 +63,7 @@ def call_llm(prompt, max_tokens=1200, temperature=0.01):
         messages=[{"role": "system", "content": "You are a programming assistant specialized in generating HTML content. Your task is to create a state machine representation using HTML tables."},
                   {"role": "user", "content": prompt}],
         temperature=temperature,
-        max_tokens=max_tokens,
-        seed=seed
+        max_tokens=max_tokens
     )
 
     if llm.current_llm == "openai:gpt-4o":
