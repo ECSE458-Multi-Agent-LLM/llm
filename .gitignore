@@ -5,7 +5,6 @@ venv/
 .vscode/
 
 .files/
-*.png
 *.pyc
 *output*
 
