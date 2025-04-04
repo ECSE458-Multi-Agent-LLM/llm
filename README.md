@@ -98,7 +98,7 @@ Our framework has achieved:
 - Transitions F1-Score: Up to 0.69
 - Hierarchical States F1-Score: Up to 0.67
 
-## Directory Structures
+## Directory Structure
 ├── app.py                              # Main entry point for the Chainlit web UI
 ├── backend/                            # backend directory
 │   ├── event_driven_smf/               # Contains core logic for event-driven strategy
