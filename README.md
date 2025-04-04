@@ -99,28 +99,28 @@ Our framework has achieved:
 - Hierarchical States F1-Score: Up to 0.67
 
 ## Directory Structure
-├── app.py                              # Main entry point for the Chainlit web UI
-├── backend/                            # backend directory
-│   ├── event_driven_smf/               # Contains core logic for event-driven strategy
-│   │   ├── event_driven_smf.py         # Main entry point for event-driven strategy through console
-│   │   └── actions/                    # Contains actions for event-driven SMF
-│   ├── simple_linear_smf/              # Contains core logic for structure-driven strategy
-│   │   ├── simple_linear_smf.py        # Main entry point for structure-driven strategy through console
-│   │   └── actions/                    # Contains actions for structure-driven strategy
-│   ├── merged_simple_linear_smf/       # Contains core logic for hybrid strategy
-│   │   ├── merged_simple_linear_smf.py # Main entry point for hybrid strategy through console
-│   │   └── actions/                    # Contains actions for hybrid strategy
-│   └── resources/                      # Shared resources (e.g., utilities, configurations, logs)
-├── .env.example                        # Example environment configuration file
-├── requirements.txt                    # Python dependencies for the project
-├── README.md                           # Project documentation
-├── Paper Experiment Resources          # Contains detailed data about our research experiment
-│   ├── Final Event-Driven/             # Contains strategy output images for event-driven strategy
-│   ├── Final Hybrid Approach/          # Contains strategy output images for hybrid strategy
-│   ├── Final Single Prompt/            # Contains strategy output images for single prompt strategy
-│   ├── Final Structure-Driven/         # Contains strategy output images for structure-driven strategy
-│   ├── Reference Solutions/            # Contains reference system descriptions and ground truths
-│   └── Final Detailed F1-Scores.xlxs   # Contains detailed experiment results
+    app.py                              # Main entry point for the Chainlit web UI
+    backend/                            # backend directory
+        event_driven_smf/               # Contains core logic for event-driven strategy
+            event_driven_smf.py         # Main entry point for event-driven strategy through console
+            actions/                    # Contains actions for event-driven SMF
+        simple_linear_smf/              # Contains core logic for structure-driven strategy
+            simple_linear_smf.py        # Main entry point for structure-driven strategy through console
+            actions/                    # Contains actions for structure-driven strategy
+        merged_simple_linear_smf/       # Contains core logic for hybrid strategy
+            merged_simple_linear_smf.py # Main entry point for hybrid strategy through console
+            actions/                    # Contains actions for hybrid strategy
+        resources/                      # Shared resources (e.g., utilities, configurations, logs)
+    .env.example                        # Example environment configuration file    
+    requirements.txt                    # Python dependencies for the project
+    README.md                           # Project documentation
+    Paper Experiment Resources          # Contains detailed data about our research experiment
+        Final Event-Driven/             # Contains strategy output images for event-driven strategy
+        Final Hybrid Approach/          # Contains strategy output images for hybrid strategy
+        Final Single Prompt/            # Contains strategy output images for single prompt strategy
+        Final Structure-Driven/         # Contains strategy output images for structure-driven strategy
+        Reference Solutions/            # Contains reference system descriptions and ground truths
+        Final Detailed F1-Scores.xlxs   # Contains detailed experiment results
 
 ## Ethical Considerations
 
