@@ -114,7 +114,7 @@ Our framework has achieved:
     .env.example                        # Example environment configuration file    
     requirements.txt                    # Python dependencies for the project
     README.md                           # Project documentation
-    Paper Experiment Resources          # Contains detailed data about our research experiment
+    Paper Experiment Resources/         # Contains detailed data about our research experiment
         Final Event-Driven/             # Contains strategy output images for event-driven strategy
         Final Hybrid Approach/          # Contains strategy output images for hybrid strategy
         Final Single Prompt/            # Contains strategy output images for single prompt strategy
