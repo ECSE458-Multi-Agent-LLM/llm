@@ -111,16 +111,16 @@ Our framework has achieved:
 │   │   ├── merged_simple_linear_smf.py # Main entry point for hybrid strategy through console
 │   │   └── actions/                    # Contains actions for hybrid strategy
 │   └── resources/                      # Shared resources (e.g., utilities, configurations, logs)
-├── .env.example                        # Example environment configuration file    
+├── .env.example                        # Example environment configuration file
 ├── requirements.txt                    # Python dependencies for the project
-│── README.md                           # Project documentation
-│── Paper Experiment Resources          # Contains detailed data about our research experiment
-│   └── Final Event-Driven/             # Contains strategy output images for event-driven strategy
-│   └── Final Hybrid Approach/          # Contains strategy output images for hybrid strategy
-│   └── Final Single Prompt/            # Contains strategy output images for single prompt strategy
-│   └── Final Structure-Driven/         # Contains strategy output images for structure-driven strategy
-│   └── Reference Solutions/            # Contains reference system descriptions and ground truths
-└── └── Final Detailed F1-Scores.xlxs   # Contains detailed experiment results
+├── README.md                           # Project documentation
+├── Paper Experiment Resources          # Contains detailed data about our research experiment
+│   ├── Final Event-Driven/             # Contains strategy output images for event-driven strategy
+│   ├── Final Hybrid Approach/          # Contains strategy output images for hybrid strategy
+│   ├── Final Single Prompt/            # Contains strategy output images for single prompt strategy
+│   ├── Final Structure-Driven/         # Contains strategy output images for structure-driven strategy
+│   ├── Reference Solutions/            # Contains reference system descriptions and ground truths
+│   └── Final Detailed F1-Scores.xlxs   # Contains detailed experiment results
 
 ## Ethical Considerations
 
