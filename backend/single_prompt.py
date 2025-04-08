@@ -57,8 +57,9 @@ def run_single_prompt(system_prompt):
 
     # Replace original loop with:
     for i in range(5):
-        if process_umple_attempt(i, prompt, paths) != "False":
-            break
+        umple_code = process_umple_attempt(i, prompt, paths)
+        if umple_code != "False":
+            return umple_code
 
 if __name__ == "__main__":
     run_single_prompt(description)

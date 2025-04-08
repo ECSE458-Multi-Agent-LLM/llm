@@ -1,3 +1,4 @@
+from backend.single_prompt import run_single_prompt
 from resources.SMFAction import SMFAction
 from resources.util import call_llm, umpleCodeProcessing, umpleCodeSearch, graphVizGeneration, setup_file_paths, process_umple_attempt
 from resources.n_shot_examples_simple_linear import get_n_shot_examples
@@ -85,14 +86,15 @@ class AutomatedGenerationAction(SMFAction):
         """
 
         # Setup file paths
-        paths = setup_file_paths(os.path.abspath(os.path.join(__file__, "..", "..", "..")), 
-                                 file_type="simple_linear")
+    #     paths = setup_file_paths(os.path.abspath(os.path.join(__file__, "..", "..", "..")), 
+    #                              file_type="simple_linear")
 
-       # Replace original loop with:
-        for i in range(5):
-            umple_code = process_umple_attempt(i, prompt, paths)
-            if umple_code != "False":
-                break
+    #    # Replace original loop with:
+    #     for i in range(5):
+    #         umple_code = process_umple_attempt(i, prompt, paths, generate_graph = False)
+    #         if umple_code != "False":
+    #             break
         
+        code = run_single_prompt(self.belief.get("description"))
 
-        return umple_code
+        return code

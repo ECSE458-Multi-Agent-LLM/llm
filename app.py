@@ -46,7 +46,7 @@ async def run_conversation(message: cl.Message):
 
     async def run_and_capture():
         with contextlib.redirect_stdout(stdout_capture):
-            await asyncio.to_thread(run_event_driven_smf, message.content)
+            await asyncio.to_thread(run_simple_linear_smf, message.content)
 
     task = asyncio.create_task(run_and_capture())
 
@@ -94,13 +94,15 @@ async def run_conversation(message: cl.Message):
     async with cl.Step(name="Rendering Diagram") as diagram_step:
         await display_image()
 
+    await start()
+
 
 async def display_image():
     """
     The display_image() function displays the state machine diagram after it has been translated into
     mermaid syntax and converted into an image
     """
-    image_directory = os.path.join(os.path.dirname(__file__), "backend", "resources", "simple_linear_diagrams")
+    image_directory = os.path.join(os.path.dirname(__file__), "backend", "resources", "single_prompt_diagrams")
 
     # Get the path of the most recently created diagram
     try:

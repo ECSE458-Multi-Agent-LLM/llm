@@ -64,8 +64,7 @@ def call_llm(prompt, max_tokens=1200, temperature=0.01):
         messages=[{"role": "system", "content": "You are a programming assistant specialized in generating HTML content. Your task is to create a state machine representation using HTML tables."},
                   {"role": "user", "content": prompt}],
         temperature=temperature,
-        max_tokens=max_tokens,
-        seed=seed
+        max_tokens=max_tokens
     )
 
     if llm.current_llm == "openai:gpt-4o":
@@ -926,7 +925,7 @@ def graphVizGeneration(generated_umple_gv_path, diagram_file_path: str):
     graph = graphviz.Source(dot_code)
     graph.render(diagram_file_path, format='png')
 
-def process_umple_attempt(i: int, prompt: str, paths: dict) -> str:
+def process_umple_attempt(i: int, prompt: str, paths: dict, generate_graph = True) -> str:
     """
     Process a single attempt at generating and processing Umple code
     Args:
@@ -974,8 +973,9 @@ def process_umple_attempt(i: int, prompt: str, paths: dict) -> str:
         
         print(f"Attempt {i} at processing umple code successful")
 
-        # Generate GraphViz diagram
-        graphVizGeneration(generated_umple_gv_path, paths['diagram_file_path'])
+        if generate_graph:
+            # Generate GraphViz diagram
+            graphVizGeneration(generated_umple_gv_path, paths['diagram_file_path'])
         return generated_umple_code
 
     except Exception as e:
