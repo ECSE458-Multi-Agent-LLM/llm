@@ -1,10 +1,11 @@
 /__pycache__
 */__pycache__
 .env
-venv/
+*venv/
 .vscode/
 
 .files/
 *.png
 *.pyc
 *output*
+.DS_Store
